@@ -40,6 +40,14 @@ const COLORS={good:'#39ff88',mid:'#ffd23f',bad:'#ff3b5c'};
 function col(ms){return ms<20?COLORS.good:ms<50?COLORS.mid:COLORS.bad}
 function bar(ms,max){return '<span class="bar" style="width:'+Math.max(2,ms/max*180)+'px;background:'+col(ms)+'"></span> '+ms+' ms'}
 function isEye(t){return t&&/cable|dsl|isp|eyeball/i.test(t)}
+let ISP=null;fetch('isps.json').then(r=>r.json()).then(j=>{ISP=j;if(D)draw()});
+function ispTable(cc,x){
+ if(!ISP)return 'loading…';
+ const rows=ISP.countries[cc]||[];
+ const mx=Math.max(...rows.map(r=>r.pct));
+ return '<div class="mut" style="font-size:12px">Source: '+ISP.source+', '+ISP.date+'. Share of the country\'s internet users (estimate, not a customer count). Delay is shown only where a probe in that network was measured; empty means no probe, and I will not guess.</div><table><tr><th>Provider</th><th>Users</th><th>Best delay to Valve</th></tr>'+
+ rows.map(r=>{const n=x.nets.find(m=>m.asn==r.asn);const me=ME&&ME.asn==r.asn;
+  return '<tr'+(me?' style="background:#1a2a55"':'')+'><td>'+r.name+(me?' <span class="tag eye">you</span>':'')+' <span class="mut">AS'+r.asn+'</span></td><td><span class="bar" style="width:'+Math.max(2,r.pct/mx*110)+'px;background:#ff2e93"></span> '+r.pct+'%</td><td>'+(n&&n.min!=null?bar(n.min,60)+' <span class="mut">n='+n.n+'</span>':'<span class="mut">not measured</span>')+'</td></tr>'}).join('')+'</table>'}
 let D=null,G=null,cur='EU',pick=null,other=null,ME=null,chose=false;
 fetch('https://ipinfo.io/json').then(r=>r.json()).then(j=>{const m=/^AS(\d+)\s*(.*)/.exec(j.org||'');ME={cc:j.country,asn:m?+m[1]:null,org:m?m[2]:(j.org||'')};
  if(D){if(D.countries[ME.cc]&&cur=='EU')cur=ME.cc;draw()}}).catch(()=>{ME=false});
@@ -89,7 +97,7 @@ function draw(){
  const a=pick!=null?nets[pick]:null,b=other!=null?nets[other]:null;
  let cmp='';
  if(a&&b){const d=(a.min-b.min).toFixed(1);cmp='<div class="big" style="color:'+(d>0?COLORS.good:COLORS.bad)+'">'+(d>0?'−'+d:'+'+Math.abs(d))+' ms</div><div>switching from <b>'+a.net+'</b> to <b>'+b.net+'</b> (best delay, probe data from other customers, not your line)</div>'}
- v.innerHTML='<div class="card"><h2>'+cur+': providers by best delay to Valve relays</h2><table><tr><th>Provider</th><th>Best delay</th><th>Jitter</th><th>Loss</th><th>n</th><th>Type</th></tr>'+
+ v.innerHTML='<div class="card"><h2>'+cur+': home internet providers by users</h2>'+ispTable(cur,x)+'</div><div class="card"><h2>'+cur+': all measured networks by best delay to Valve relays</h2><table><tr><th>Provider</th><th>Best delay</th><th>Jitter</th><th>Loss</th><th>n</th><th>Type</th></tr>'+
  nets.map(n=>'<tr><td>'+n.net+' <span class="mut">AS'+n.asn+'</span></td><td>'+bar(n.min,max)+'</td><td>'+(n.jit??'–')+' ms</td><td>'+(n.loss??'–')+'%</td><td>'+n.n+'</td><td>'+(n.type?'<span class="tag '+(isEye(n.type)?'eye':'')+'">'+n.type+'</span>':'<span class="mut">unknown</span>')+'</td></tr>').join('')+'</table>'+
  '<div class="mut" style="font-size:12px">Only providers with at least 2 measurements are listed. Jitter = mean change between consecutive pings, 6 pings.</div></div>'+
  '<div class="card"><h2>What if I switch? (simulated from probe data)</h2><div style="margin-bottom:8px">'+det+'</div>Your provider: <select id="a"><option value="">choose…</option>'+opts+'</select> → other: <select id="b"><option value="">choose…</option>'+opts+'</select><div id="cmp" style="margin-top:8px">'+cmp+'</div></div>';
