@@ -60,11 +60,12 @@ fetch('games.json').then(r=>r.json()).then(g=>{G=g;if(D)draw()});
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;
  document.getElementById('warn').innerHTML='<b>Read this first.</b> Numbers are the <b>best (minimum) delay</b> measured by Globalping probes to Valve relays in Amsterdam, Frankfurt, London and Stockholm, snapshot '+d.generated.slice(0,16).replace('T',' ')+' UTC, IPv4 only. <b>Many probes sit in hosting companies, not home connections</b>, so this is not a measurement of your own line. Few probes per provider (see n). Valve publishes no IPv6 relay addresses. Nothing here is a promise of in-game ping.';
  const t=document.getElementById('tabs');
- ['EU'].concat(Object.keys(d.countries)).forEach(c=>{const b=document.createElement('button');b.textContent=c=='EU'?'Europe':c;b.onclick=()=>{cur=c;pick=other=null;draw()};b.id='t'+c;t.appendChild(b)});
+ ['EU','GAMES'].concat(Object.keys(d.countries)).forEach(c=>{const b=document.createElement('button');b.textContent=c=='EU'?'Europe':c=='GAMES'?'🎮 Games':c;b.onclick=()=>{cur=c;pick=other=null;draw()};b.id='t'+c;t.appendChild(b)});
  draw()});
 function draw(){
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.id=='t'+cur));
  const v=document.getElementById('view');
+ if(cur=='GAMES'){v.innerHTML=G?gamesCard():'loading…';return}
  if(cur=='EU'){
   const cs=Object.entries(D.countries).map(([c,x])=>({c,m:Math.min(...Object.values(x.relays).map(r=>r.min)),n:x.n})).sort((a,b)=>a.m-b.m);
   const max=Math.max(...cs.map(x=>x.m));
