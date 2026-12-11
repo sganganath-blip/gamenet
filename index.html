@@ -40,7 +40,23 @@ const COLORS={good:'#39ff88',mid:'#ffd23f',bad:'#ff3b5c'};
 function col(ms){return ms<20?COLORS.good:ms<50?COLORS.mid:COLORS.bad}
 function bar(ms,max){return '<span class="bar" style="width:'+Math.max(2,ms/max*180)+'px;background:'+col(ms)+'"></span> '+ms+' ms'}
 function isEye(t){return t&&/cable|dsl|isp|eyeball/i.test(t)}
-let D=null,cur='EU',pick=null,other=null;
+let D=null,G=null,cur='EU',pick=null,other=null;
+function gamesCard(){
+ const mx=G.games[0][1];
+ return '<div class="card"><h2>Top 20 online games (Steam players right now)</h2><div class="mut" style="font-size:12px">Source: '+G.source+'. Steam only: no console, mobile or Riot/Blizzard/Epic launchers. <b>No Europe or per-country ranking exists in my sources</b>, so every tab shows the same worldwide list. “Online” is my classification. Hosting AS is shown only where I measured it; empty means not verified, so no delay is claimed.</div><table><tr><th>#</th><th>Game</th><th>Players now</th><th>Publisher</th><th>Hosting</th></tr>'+
+ G.games.map((g,i)=>'<tr style="cursor:pointer" onclick="openGame('+i+')"><td>'+(i+1)+'</td><td><u>'+g[0]+'</u></td><td><span class="bar" style="width:'+Math.max(2,g[1]/mx*120)+'px;background:#00f0ff"></span> '+g[1].toLocaleString('en')+'</td><td class="mut">'+g[2]+'</td><td>'+(g[3]?'<span class="tag eye">'+g[3]+'</span>':'<span class="mut">not verified</span>')+'</td></tr>').join('')+'</table></div>'}
+function openGame(i){
+ const g=G.games[i],v=document.getElementById('view');
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
+ let body;
+ if(g[3]&&g[3].indexOf('measured')>0){
+  const cs=Object.entries(D.countries).map(([c,x])=>({c,m:Math.min(...Object.values(x.relays).map(r=>r.min)),n:x.n})).sort((a,b)=>a.m-b.m);
+  const mx=Math.max(...cs.map(x=>x.m));
+  body='<h2>Where its players have the shortest delay</h2><div class="mut" style="font-size:12px">Best delay to the nearest Valve relay (Amsterdam, Frankfurt, London, Stockholm), probe data, not real players. Valve relay list is the CS2 one; I assume Dota 2 uses the same Valve network (unverified).</div><table>'+cs.map(x=>'<tr><td>'+x.c+'</td><td>'+bar(x.m,mx)+'</td><td class="mut">n='+x.n+'</td></tr>').join('')+'</table>';
+ }else body='<div class="warn">No delay is shown for this game. I have not verified where its servers are, and I will not guess. Needed: its server addresses from a public source, then a measurement from each country.</div>';
+ v.innerHTML='<div class="card"><button onclick="draw()" style="background:#12122a;color:#e8ecff;border:1px solid #3a3a6a;padding:5px 10px;border-radius:4px;cursor:pointer">← back</button><h2 style="margin-top:12px">'+g[0]+'</h2><div class="big" style="color:#00f0ff">'+g[1].toLocaleString('en')+' <span class="mut" style="font-size:14px">players on Steam now</span></div><div class="mut">Publisher: '+g[2]+' · Hosting: '+(g[3]||'not verified')+'</div></div><div class="card">'+body+'</div>';
+ window.scrollTo(0,0)}
+fetch('games.json').then(r=>r.json()).then(g=>{G=g;if(D)draw()});
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;
  document.getElementById('warn').innerHTML='<b>Read this first.</b> Numbers are the <b>best (minimum) delay</b> measured by Globalping probes to Valve relays in Amsterdam, Frankfurt, London and Stockholm, snapshot '+d.generated.slice(0,16).replace('T',' ')+' UTC, IPv4 only. <b>Many probes sit in hosting companies, not home connections</b>, so this is not a measurement of your own line. Few probes per provider (see n). Valve publishes no IPv6 relay addresses. Nothing here is a promise of in-game ping.';
  const t=document.getElementById('tabs');
@@ -54,7 +70,7 @@ function draw(){
   const max=Math.max(...cs.map(x=>x.m));
   v.innerHTML='<div class="card"><h2>Best delay to the nearest Valve relay, by country</h2><div class="mut" style="font-size:12px">Median of the minimum round trip across probes. Lower is better. Green under 20 ms, yellow under 50, red above.</div><table>'+cs.map(x=>'<tr><td>'+x.c+'</td><td>'+bar(x.m,max)+'</td><td class="mut">n='+x.n+'</td></tr>').join('')+'</table></div>'+
   '<div class="card"><h2>Distance floor</h2><div>Light in fibre needs about 1 ms of round trip per 100 km <span class="mut">(rule of thumb from a secondary source, not verified)</span>. A delay far above the floor suggests a detour or a weak peering path.</div></div>';
-  return}
+  v.innerHTML+=G?gamesCard():'';return}
  const x=D.countries[cur];
  const nets=x.nets.filter(n=>n.n>=2);
  const max=Math.max(...nets.map(n=>n.min));
@@ -66,6 +82,7 @@ function draw(){
  nets.map(n=>'<tr><td>'+n.net+' <span class="mut">AS'+n.asn+'</span></td><td>'+bar(n.min,max)+'</td><td>'+(n.jit??'–')+' ms</td><td>'+(n.loss??'–')+'%</td><td>'+n.n+'</td><td>'+(n.type?'<span class="tag '+(isEye(n.type)?'eye':'')+'">'+n.type+'</span>':'<span class="mut">unknown</span>')+'</td></tr>').join('')+'</table>'+
  '<div class="mut" style="font-size:12px">Only providers with at least 2 measurements are listed. Jitter = mean change between consecutive pings, 6 pings.</div></div>'+
  '<div class="card"><h2>What if I switch? (simulated from probe data)</h2>Your provider: <select id="a"><option value="">choose…</option>'+opts+'</select> → other: <select id="b"><option value="">choose…</option>'+opts+'</select><div id="cmp" style="margin-top:8px">'+cmp+'</div></div>';
+ if(G)v.innerHTML+=gamesCard();
  const sa=document.getElementById('a'),sb=document.getElementById('b');
  if(pick!=null)sa.value=pick;if(other!=null)sb.value=other;
  sa.onchange=()=>{pick=sa.value===''?null:+sa.value;draw()};sb.onchange=()=>{other=sb.value===''?null:+sb.value;draw()};
