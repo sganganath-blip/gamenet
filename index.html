@@ -58,9 +58,9 @@ fetch('https://ipinfo.io/json').then(r=>r.json()).then(j=>{const m=/^AS(\d+)\s*(
 function gamesCard(){
  const mx=G.games[0][1];
  return '<div class="card"><h2>Top 20 online games (Steam players right now)</h2><div class="mut" style="font-size:12px">Source: '+G.source+'. Steam only: no console, mobile or Riot/Blizzard/Epic launchers. <b>No Europe or per-country ranking exists in my sources</b>, so every tab shows the same worldwide list. “Online” is my classification. Hosting AS is shown only where I measured it; empty means not verified, so no RTT is claimed.</div><table><tr><th>#</th><th>Game</th><th>Players now</th><th>Publisher</th><th>Hosting</th></tr>'+
- G.games.map((g,i)=>'<tr style="cursor:pointer" onclick="openGame('+i+')"><td>'+(i+1)+'</td><td><u>'+g[0]+'</u></td><td><span class="bar" style="width:'+Math.max(2,g[1]/mx*120)+'px;background:#00f0ff"></span> '+g[1].toLocaleString('en')+'</td><td class="mut">'+g[2]+'</td><td>'+(g[3]?'<span class="tag eye">'+g[3]+'</span>':'<span class="mut">not verified</span>')+'</td></tr>').join('')+'</table></div>'}
+ G.games.map((g,i)=>'<tr style="cursor:pointer" onclick="openGame('+i+')"><td>'+(i+1)+'</td><td><u>'+g[0]+'</u></td><td><span class="bar" style="width:'+Math.max(2,g[1]/mx*120)+'px;background:#00f0ff"></span> '+g[1].toLocaleString('en')+'</td><td class="mut">'+g[2]+'</td><td>'+(g[3]?'<span class="tag eye">'+g[3]+'</span>':'<span class="mut">not verified</span>')+'</td></tr>') .join('')+'</table>'+(G.more?'<div style="margin-top:12px"><label>More games (not top 20): <select onchange="if(this.value!==\'\')openGame(+this.value)" style="background:#12122a;color:#e8ecff;border:1px solid #3a3a6a;padding:5px;border-radius:4px"><option value="">choose a game…</option>'+G.more.map((g,i)=>'<option value="'+(1000+i)+'">'+g[0]+' ('+g[1].toLocaleString('en')+')</option>').join('')+'</select></label><div class="mut" style="font-size:12px">'+G.more_note+'</div></div>':'')+'</div>'}
 function openGame(i){
- const g=G.games[i],v=document.getElementById('view');
+  const g=i>=1000?G.more[i-1000]:G.games[i],v=document.getElementById('view');
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
  let body;
  if(g[3]&&g[3].indexOf('measured')>0){

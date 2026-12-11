@@ -1,23 +1,308 @@
-{"source":"steamcharts.com/top and /top/p.2, live read 2026-12-11 (Steam concurrent players, worldwide, not Europe)",
-"games":[
-["Counter-Strike 2",940764,"Valve","AS32590 (measured)"],
-["PUBG: BATTLEGROUNDS",712353,"Krafton",null],
-["Dota 2",700091,"Valve","AS32590 (measured)"],
-["Apex Legends",161442,"EA / Respawn",null],
-["Team Fortress 2",99688,"Valve","AS32590 (Valve game; relay not checked for this app)"],
-["Warframe",93686,"Digital Extremes",null],
-["Rust",89783,"Facepunch",null],
-["Grand Theft Auto V Enhanced (GTA Online)",87671,"Rockstar",null],
-["Delta Force",84704,"Team Jade / Level Infinite",null],
-["Call of Duty",66207,"Activision",null],
-["War Thunder",66162,"Gaijin",null],
-["NARAKA: BLADEPOINT",47234,"NetEase",null],
-["Dead by Daylight",43901,"Behaviour",null],
-["VRChat",39665,"VRChat Inc",null],
-["Overwatch",38819,"Blizzard",null],
-["Rainbow Six Siege",38325,"Ubisoft",null],
-["Marvel Rivals",37019,"NetEase",null],
-["HELLDIVERS 2",34812,"Arrowhead",null],
-["World of Warships",31033,"Wargaming",null],
-["STALCRAFT: X",30668,"EXBO",null]
-]}
+{
+"source": "steamcharts.com/top and /top/p.2, live read 2026-12-11 (Steam concurrent players, worldwide, not Europe)",
+"games": [
+[
+"Counter-Strike 2",
+940764,
+"Valve",
+"AS32590 (measured)"
+],
+[
+"PUBG: BATTLEGROUNDS",
+712353,
+"Krafton",
+null
+],
+[
+"Dota 2",
+700091,
+"Valve",
+"AS32590 (measured)"
+],
+[
+"Apex Legends",
+161442,
+"EA / Respawn",
+null
+],
+[
+"Team Fortress 2",
+99688,
+"Valve",
+"AS32590 (Valve game; relay not checked for this app)"
+],
+[
+"Warframe",
+93686,
+"Digital Extremes",
+null
+],
+[
+"Rust",
+89783,
+"Facepunch",
+null
+],
+[
+"Grand Theft Auto V Enhanced (GTA Online)",
+87671,
+"Rockstar",
+null
+],
+[
+"Delta Force",
+84704,
+"Team Jade / Level Infinite",
+null
+],
+[
+"Call of Duty",
+66207,
+"Activision",
+null
+],
+[
+"War Thunder",
+66162,
+"Gaijin",
+null
+],
+[
+"NARAKA: BLADEPOINT",
+47234,
+"NetEase",
+null
+],
+[
+"Dead by Daylight",
+43901,
+"Behaviour",
+null
+],
+[
+"VRChat",
+39665,
+"VRChat Inc",
+null
+],
+[
+"Overwatch",
+38819,
+"Blizzard",
+null
+],
+[
+"Rainbow Six Siege",
+38325,
+"Ubisoft",
+null
+],
+[
+"Marvel Rivals",
+37019,
+"NetEase",
+null
+],
+[
+"HELLDIVERS 2",
+34812,
+"Arrowhead",
+null
+],
+[
+"World of Warships",
+31033,
+"Wargaming",
+null
+],
+[
+"STALCRAFT: X",
+30668,
+"EXBO",
+null
+]
+],
+"more": [
+[
+"Palworld",
+34955,
+"Pocketpair",
+null
+],
+[
+"Project Zomboid",
+34191,
+"The Indie Stone",
+null
+],
+[
+"Escape from Tarkov",
+26010,
+"Battlestate",
+null
+],
+[
+"Street Fighter 6",
+24835,
+"Capcom",
+null
+],
+[
+"DayZ",
+24744,
+"Bohemia Interactive",
+null
+],
+[
+"ARC Raiders",
+23878,
+"Embark",
+null
+],
+[
+"Battlefield 6",
+23794,
+"EA / DICE",
+null
+],
+[
+"Hunt: Showdown 1896",
+23170,
+"Crytek",
+null
+],
+[
+"Left 4 Dead 2",
+20687,
+"Valve",
+null
+],
+[
+"Garry's Mod",
+20368,
+"Facepunch",
+null
+],
+[
+"7 Days to Die",
+19995,
+"The Fun Pimps",
+null
+],
+[
+"ARK: Survival Ascended",
+19373,
+"Studio Wildcard",
+null
+],
+[
+"Unturned",
+18055,
+"Smartly Dressed Games",
+null
+],
+[
+"Arena Breakout: Infinite",
+17577,
+"Level Infinite",
+null
+],
+[
+"Diablo IV",
+17062,
+"Blizzard",
+null
+],
+[
+"Valheim",
+16517,
+"Iron Gate",
+null
+],
+[
+"EA SPORTS FC 26",
+15357,
+"EA",
+null
+],
+[
+"Eternal Return",
+15262,
+"Nimble Neuron",
+null
+],
+[
+"ARK: Survival Evolved",
+14991,
+"Studio Wildcard",
+null
+],
+[
+"Once Human",
+13240,
+"NetEase",
+null
+],
+[
+"Black Desert",
+13085,
+"Pearl Abyss",
+null
+],
+[
+"MapleStory",
+12793,
+"Nexon",
+null
+],
+[
+"Deep Rock Galactic",
+12168,
+"Ghost Ship",
+null
+],
+[
+"PAYDAY 2",
+11759,
+"Starbreeze",
+null
+],
+[
+"World of Tanks",
+11120,
+"Wargaming",
+null
+],
+[
+"Ready or Not",
+11116,
+"VOID Interactive",
+null
+],
+[
+"Destiny 2",
+10906,
+"Bungie",
+null
+],
+[
+"FINAL FANTASY XIV Online",
+10600,
+"Square Enix",
+null
+],
+[
+"Squad",
+10071,
+"Offworld Industries",
+null
+],
+[
+"Rocket League",
+9786,
+"Psyonix",
+null
+]
+],
+"more_note": "Steamcharts ranks 21-125, read 2026-12-11. Skipped single-player and tools. Choice of \"online\" is mine. Publisher from my own knowledge, not re-verified."
+}
