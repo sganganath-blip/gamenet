@@ -40,7 +40,9 @@ const COLORS={good:'#39ff88',mid:'#ffd23f',bad:'#ff3b5c'};
 function col(ms){return ms<20?COLORS.good:ms<50?COLORS.mid:COLORS.bad}
 function bar(ms,max){return '<span class="bar" style="width:'+Math.max(2,ms/max*180)+'px;background:'+col(ms)+'"></span> '+ms+' ms'}
 function isEye(t){return t&&/cable|dsl|isp|eyeball/i.test(t)}
-let D=null,G=null,cur='EU',pick=null,other=null;
+let D=null,G=null,cur='EU',pick=null,other=null,ME=null,chose=false;
+fetch('https://ipinfo.io/json').then(r=>r.json()).then(j=>{const m=/^AS(\d+)\s*(.*)/.exec(j.org||'');ME={cc:j.country,asn:m?+m[1]:null,org:m?m[2]:(j.org||'')};
+ if(D){if(D.countries[ME.cc]&&cur=='EU')cur=ME.cc;draw()}}).catch(()=>{ME=false});
 function gamesCard(){
  const mx=G.games[0][1];
  return '<div class="card"><h2>Top 20 online games (Steam players right now)</h2><div class="mut" style="font-size:12px">Source: '+G.source+'. Steam only: no console, mobile or Riot/Blizzard/Epic launchers. <b>No Europe or per-country ranking exists in my sources</b>, so every tab shows the same worldwide list. “Online” is my classification. Hosting AS is shown only where I measured it; empty means not verified, so no delay is claimed.</div><table><tr><th>#</th><th>Game</th><th>Players now</th><th>Publisher</th><th>Hosting</th></tr>'+
@@ -60,7 +62,8 @@ fetch('games.json').then(r=>r.json()).then(g=>{G=g;if(D)draw()});
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;
  document.getElementById('warn').innerHTML='<b>Read this first.</b> Numbers are the <b>best (minimum) delay</b> measured by Globalping probes to Valve relays in Amsterdam, Frankfurt, London and Stockholm, snapshot '+d.generated.slice(0,16).replace('T',' ')+' UTC, IPv4 only. <b>Many probes sit in hosting companies, not home connections</b>, so this is not a measurement of your own line. Few probes per provider (see n). Valve publishes no IPv6 relay addresses. Nothing here is a promise of in-game ping.';
  const t=document.getElementById('tabs');
- ['EU','GAMES'].concat(Object.keys(d.countries)).forEach(c=>{const b=document.createElement('button');b.textContent=c=='EU'?'Europe':c=='GAMES'?'🎮 Games':c;b.onclick=()=>{cur=c;pick=other=null;draw()};b.id='t'+c;t.appendChild(b)});
+ ['EU','GAMES'].concat(Object.keys(d.countries)).forEach(c=>{const b=document.createElement('button');b.textContent=c=='EU'?'Europe':c=='GAMES'?'🎮 Games':c;b.onclick=()=>{cur=c;pick=other=null;chose=false;draw()};b.id='t'+c;t.appendChild(b)});
+ if(ME&&D.countries[ME.cc]&&cur=='EU')cur=ME.cc;
  draw()});
 function draw(){
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.id=='t'+cur));
@@ -76,17 +79,24 @@ function draw(){
  const nets=x.nets.filter(n=>n.n>=2);
  const max=Math.max(...nets.map(n=>n.min));
  const opts=nets.map((n,i)=>'<option value="'+i+'">'+n.net+' (AS'+n.asn+') – '+n.min+' ms</option>').join('');
+ let det='';
+ if(!chose&&pick==null&&ME&&ME.cc==cur&&ME.asn){const k=nets.findIndex(n=>n.asn==ME.asn);if(k>=0)pick=k}
+ if(ME===null)det='Detecting your provider…';
+ else if(!ME)det='Could not detect your provider (blocked or offline). Choose it below.';
+ else if(ME.cc!=cur)det='You appear to be in '+ME.cc+' ('+ME.org+', AS'+ME.asn+'). Open the '+ME.cc+' tab to compare your own provider.';
+ else if(pick!=null&&nets[pick].asn==ME.asn)det='Detected your provider: <b>'+nets[pick].net+'</b> (AS'+ME.asn+'). Change it below to see another provider.';
+ else det='Detected '+ME.org+' (AS'+ME.asn+'), but it has fewer than 2 probe measurements here. Choose the nearest match below.';
  const a=pick!=null?nets[pick]:null,b=other!=null?nets[other]:null;
  let cmp='';
  if(a&&b){const d=(a.min-b.min).toFixed(1);cmp='<div class="big" style="color:'+(d>0?COLORS.good:COLORS.bad)+'">'+(d>0?'−'+d:'+'+Math.abs(d))+' ms</div><div>switching from <b>'+a.net+'</b> to <b>'+b.net+'</b> (best delay, probe data from other customers, not your line)</div>'}
  v.innerHTML='<div class="card"><h2>'+cur+': providers by best delay to Valve relays</h2><table><tr><th>Provider</th><th>Best delay</th><th>Jitter</th><th>Loss</th><th>n</th><th>Type</th></tr>'+
  nets.map(n=>'<tr><td>'+n.net+' <span class="mut">AS'+n.asn+'</span></td><td>'+bar(n.min,max)+'</td><td>'+(n.jit??'–')+' ms</td><td>'+(n.loss??'–')+'%</td><td>'+n.n+'</td><td>'+(n.type?'<span class="tag '+(isEye(n.type)?'eye':'')+'">'+n.type+'</span>':'<span class="mut">unknown</span>')+'</td></tr>').join('')+'</table>'+
  '<div class="mut" style="font-size:12px">Only providers with at least 2 measurements are listed. Jitter = mean change between consecutive pings, 6 pings.</div></div>'+
- '<div class="card"><h2>What if I switch? (simulated from probe data)</h2>Your provider: <select id="a"><option value="">choose…</option>'+opts+'</select> → other: <select id="b"><option value="">choose…</option>'+opts+'</select><div id="cmp" style="margin-top:8px">'+cmp+'</div></div>';
+ '<div class="card"><h2>What if I switch? (simulated from probe data)</h2><div style="margin-bottom:8px">'+det+'</div>Your provider: <select id="a"><option value="">choose…</option>'+opts+'</select> → other: <select id="b"><option value="">choose…</option>'+opts+'</select><div id="cmp" style="margin-top:8px">'+cmp+'</div></div>';
  if(G)v.innerHTML+=gamesCard();
  const sa=document.getElementById('a'),sb=document.getElementById('b');
  if(pick!=null)sa.value=pick;if(other!=null)sb.value=other;
- sa.onchange=()=>{pick=sa.value===''?null:+sa.value;draw()};sb.onchange=()=>{other=sb.value===''?null:+sb.value;draw()};
+ sa.onchange=()=>{chose=true;pick=sa.value===''?null:+sa.value;draw()};sb.onchange=()=>{other=sb.value===''?null:+sb.value;draw()};
 }
 </script>
 </body>
