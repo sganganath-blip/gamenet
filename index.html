@@ -55,6 +55,25 @@ function ispTable(cc,x){
 let D=null,G=null,cur='EU',pick=null,other=null,ME=null,chose=false;
 fetch('https://ipinfo.io/json').then(r=>r.json()).then(j=>{const m=/^AS(\d+)\s*(.*)/.exec(j.org||'');ME={cc:j.country,asn:m?+m[1]:null,org:m?m[2]:(j.org||'')};
  if(D){if(D.countries[ME.cc]&&cur=='EU')cur=ME.cc;draw()}}).catch(()=>{ME=false});
+function connCard(){
+ return '<div class="card" style="border-left-color:#00f0ff"><h2>Your connection test</h2><div class="mut" style="font-size:12px">Measured live in your browser against Cloudflare (<b>a reference server, not a game server</b>). Browsers cannot send real ICMP ping: this is HTTP round-trip time, a little higher than ping RTT. It shows your line, not the game\'s servers. One run, a few seconds.</div><button onclick="runTest()" id="tbtn" style="margin:8px 0;background:#12122a;color:#00f0ff;border:1px solid #00f0ff;padding:6px 14px;border-radius:4px;cursor:pointer">Run test</button><div id="tres">'+(window.LAST||'')+'</div></div>'}
+async function runTest(){
+ const o=document.getElementById('tres'),btn=document.getElementById('tbtn');btn.disabled=true;
+ const U='https://speed.cloudflare.com/__down?bytes=';const set=h=>{window.LAST=h;o.innerHTML=h};
+ try{
+  set('Measuring latency…');const t=[];
+  for(let i=0;i<12;i++){const s=performance.now();await fetch(U+'0&r='+Math.random(),{cache:'no-store'});t.push(performance.now()-s)}
+  t.shift();const mn=Math.min(...t),av=t.reduce((a,b)=>a+b)/t.length,jit=t.slice(1).reduce((a,v,i)=>a+Math.abs(v-t[i]),0)/(t.length-1);
+  let h='HTTP RTT min <b>'+mn.toFixed(0)+' ms</b> · jitter <b>'+jit.toFixed(1)+' ms</b> · average '+av.toFixed(0)+' ms (11 samples)';
+  set(h+'<br>Measuring download…');
+  let s=performance.now();const r=await fetch(U+'10000000&r='+Math.random(),{cache:'no-store'});await r.arrayBuffer();
+  const dl=80/((performance.now()-s)/1000)/1;h+='<br>Download <b>'+dl.toFixed(0)+' Mbit/s</b> (10 MB)';
+  set(h+'<br>Measuring upload…');
+  s=performance.now();await fetch('https://speed.cloudflare.com/__up',{method:'POST',body:new Uint8Array(3000000),cache:'no-store'});
+  const ul=24/((performance.now()-s)/1000);h+='<br>Upload <b>'+ul.toFixed(0)+' Mbit/s</b> (3 MB)';
+  set(h+'<div class="mut" style="font-size:12px;margin-top:6px">Single short transfers underestimate fast lines. Games need little bandwidth; latency and jitter matter more.</div>');
+ }catch(e){set('Test failed (blocked by browser, extension or offline): '+e.message)}
+ btn.disabled=false}
 function gamesCard(){
  const mx=G.games[0][1];
  return '<div class="card"><h2>Top 20 online games (Steam players right now)</h2><div class="mut" style="font-size:12px">Source: '+G.source+'. Steam only: no console, mobile or Riot/Blizzard/Epic launchers. <b>No Europe or per-country ranking exists in my sources</b>, so every tab shows the same worldwide list. “Online” is my classification. Hosting AS is shown only where I measured it; empty means not verified, so no RTT is claimed.</div><table><tr><th>#</th><th>Game</th><th>Players now</th><th>Publisher</th><th>Hosting</th></tr>'+
@@ -68,7 +87,7 @@ function openGame(i){
   const mx=Math.max(...cs.map(x=>x.m));
   body='<h2>Ping RTT by country</h2><div class="mut" style="font-size:12px">Ping RTT to the nearest Valve relay (Amsterdam, Frankfurt, London, Stockholm), probe data, not real players. Valve relay list is the CS2 one; I assume Dota 2 uses the same Valve network (unverified).</div><table>'+cs.map(x=>'<tr><td>'+x.c+'</td><td>'+bar(x.m,mx)+'</td><td class="mut">n='+x.n+'</td></tr>').join('')+'</table>';
  }else body='<div class="warn">No ping RTT is shown for this game. I have not verified where its servers are, and I will not guess. Needed: its server addresses from a public source, then a measurement from each country.</div>';
- v.innerHTML='<div class="card"><button onclick="draw()" style="background:#12122a;color:#e8ecff;border:1px solid #3a3a6a;padding:5px 10px;border-radius:4px;cursor:pointer">← back</button><h2 style="margin-top:12px">'+g[0]+'</h2><div class="big" style="color:#00f0ff">'+g[1].toLocaleString('en')+' <span class="mut" style="font-size:14px">players on Steam now</span></div><div class="mut">Publisher: '+g[2]+' · Hosting: '+(g[3]||'not verified')+'</div></div><div class="card">'+body+'</div>';
+ v.innerHTML='<div class="card"><button onclick="draw()" style="background:#12122a;color:#e8ecff;border:1px solid #3a3a6a;padding:5px 10px;border-radius:4px;cursor:pointer">← back</button><h2 style="margin-top:12px">'+g[0]+'</h2><div class="big" style="color:#00f0ff">'+g[1].toLocaleString('en')+' <span class="mut" style="font-size:14px">players on Steam now</span></div><div class="mut">Publisher: '+g[2]+' · Hosting: '+(g[3]||'not verified')+'</div></div>'+connCard()+'<div class="card">'+body+'</div>';
  window.scrollTo(0,0)}
 fetch('games.json').then(r=>r.json()).then(g=>{G=g;if(D)draw()});
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;
@@ -80,7 +99,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{D=d;
 function draw(){
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.id=='t'+cur));
  const v=document.getElementById('view');
- if(cur=='GAMES'){v.innerHTML=G?gamesCard():'loading…';return}
+ if(cur=='GAMES'){v.innerHTML=G?connCard()+gamesCard():'loading…';return}
  if(cur=='EU'){
   const cs=Object.entries(D.countries).map(([c,x])=>({c,m:Math.min(...Object.values(x.relays).map(r=>r.min)),n:x.n})).sort((a,b)=>a.m-b.m);
   const max=Math.max(...cs.map(x=>x.m));
