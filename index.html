@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gamenet – which provider is best for your game? (first version)</title>
+<style>
+:root{--neon:#00f0ff;--pink:#ff2e93;--bg:#07070f}
+body{font-family:"Segoe UI",Arial,sans-serif;margin:0;color:#e8ecff;background:radial-gradient(1200px 500px at 80% -10%,#2a0f4d 0,transparent 60%),radial-gradient(900px 400px at 0 0,#06324a 0,transparent 60%),var(--bg)}
+header{padding:22px 16px;border-bottom:2px solid var(--neon);box-shadow:0 0 18px #00f0ff55;background:#0b0b1acc}
+h1{margin:0;font-size:30px;letter-spacing:3px;text-transform:uppercase;color:var(--neon);text-shadow:0 0 12px var(--neon),0 0 2px #fff}
+.sub{color:#9aa4d6;font-size:13px;margin-top:6px}
+main{max-width:980px;margin:0 auto;padding:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tabs button{background:#12122a;color:#cfd6ff;border:1px solid #3a3a6a;border-radius:4px;padding:7px 12px;cursor:pointer;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:12px}
+.tabs button:hover{border-color:var(--neon)}
+.tabs button.on{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 0 12px var(--pink)}
+.card{background:#0e0e22e6;border:1px solid #2c2c5a;border-left:3px solid var(--neon);border-radius:6px;padding:14px;margin:14px 0}
+h2{font-size:15px;margin:0 0 10px;text-transform:uppercase;letter-spacing:2px;color:var(--neon)}
+.warn{background:#2a1020;border:1px solid var(--pink);color:#ffc2dd;padding:10px;border-radius:6px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13px} td,th{padding:5px 6px;border-bottom:1px solid #1c1c40;text-align:left}
+th{color:#7f8ad0;text-transform:uppercase;font-size:11px;letter-spacing:1px}
+.bar{height:14px;border-radius:2px;display:inline-block;vertical-align:middle;box-shadow:0 0 8px currentColor}
+select{background:#12122a;color:#e8ecff;border:1px solid var(--neon);border-radius:4px;padding:7px;max-width:100%}
+.big{font-size:40px;font-weight:900;text-shadow:0 0 14px currentColor}.mut{color:#8089bd}
+.tag{font-size:10px;padding:1px 6px;border-radius:3px;background:#26264d;margin-left:4px;text-transform:uppercase}
+.eye{background:#0b4a35}
+</style>
+</head>
+<body>
+<header><h1>⚡ gamenet <span class="tag">first version</span></h1>
+<div class="sub">Delay from European internet providers to Valve game relays (CS2, Dota 2). Public probe data.</div></header>
+<main>
+<div class="warn" id="warn"></div>
+<div class="tabs" id="tabs"></div>
+<div id="view"></div>
+</main>
+<script>
+const COLORS={good:'#39ff88',mid:'#ffd23f',bad:'#ff3b5c'};
+function col(ms){return ms<20?COLORS.good:ms<50?COLORS.mid:COLORS.bad}
+function bar(ms,max){return '<span class="bar" style="width:'+Math.max(2,ms/max*180)+'px;background:'+col(ms)+'"></span> '+ms+' ms'}
+function isEye(t){return t&&/cable|dsl|isp|eyeball/i.test(t)}
+let D=null,cur='EU',pick=null,other=null;
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;
+ document.getElementById('warn').innerHTML='<b>Read this first.</b> Numbers are the <b>best (minimum) delay</b> measured by Globalping probes to Valve relays in Amsterdam, Frankfurt, London and Stockholm, snapshot '+d.generated.slice(0,16).replace('T',' ')+' UTC, IPv4 only. <b>Many probes sit in hosting companies, not home connections</b>, so this is not a measurement of your own line. Few probes per provider (see n). Valve publishes no IPv6 relay addresses. Nothing here is a promise of in-game ping.';
+ const t=document.getElementById('tabs');
+ ['EU'].concat(Object.keys(d.countries)).forEach(c=>{const b=document.createElement('button');b.textContent=c=='EU'?'Europe':c;b.onclick=()=>{cur=c;pick=other=null;draw()};b.id='t'+c;t.appendChild(b)});
+ draw()});
+function draw(){
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.id=='t'+cur));
+ const v=document.getElementById('view');
+ if(cur=='EU'){
+  const cs=Object.entries(D.countries).map(([c,x])=>({c,m:Math.min(...Object.values(x.relays).map(r=>r.min)),n:x.n})).sort((a,b)=>a.m-b.m);
+  const max=Math.max(...cs.map(x=>x.m));
+  v.innerHTML='<div class="card"><h2>Best delay to the nearest Valve relay, by country</h2><div class="mut" style="font-size:12px">Median of the minimum round trip across probes. Lower is better. Green under 20 ms, yellow under 50, red above.</div><table>'+cs.map(x=>'<tr><td>'+x.c+'</td><td>'+bar(x.m,max)+'</td><td class="mut">n='+x.n+'</td></tr>').join('')+'</table></div>'+
+  '<div class="card"><h2>Distance floor</h2><div>Light in fibre needs about 1 ms of round trip per 100 km <span class="mut">(rule of thumb from a secondary source, not verified)</span>. A delay far above the floor suggests a detour or a weak peering path.</div></div>';
+  return}
+ const x=D.countries[cur];
+ const nets=x.nets.filter(n=>n.n>=2);
+ const max=Math.max(...nets.map(n=>n.min));
+ const opts=nets.map((n,i)=>'<option value="'+i+'">'+n.net+' (AS'+n.asn+') – '+n.min+' ms</option>').join('');
+ const a=pick!=null?nets[pick]:null,b=other!=null?nets[other]:null;
+ let cmp='';
+ if(a&&b){const d=(a.min-b.min).toFixed(1);cmp='<div class="big" style="color:'+(d>0?COLORS.good:COLORS.bad)+'">'+(d>0?'−'+d:'+'+Math.abs(d))+' ms</div><div>switching from <b>'+a.net+'</b> to <b>'+b.net+'</b> (best delay, probe data from other customers, not your line)</div>'}
+ v.innerHTML='<div class="card"><h2>'+cur+': providers by best delay to Valve relays</h2><table><tr><th>Provider</th><th>Best delay</th><th>Jitter</th><th>Loss</th><th>n</th><th>Type</th></tr>'+
+ nets.map(n=>'<tr><td>'+n.net+' <span class="mut">AS'+n.asn+'</span></td><td>'+bar(n.min,max)+'</td><td>'+(n.jit??'–')+' ms</td><td>'+(n.loss??'–')+'%</td><td>'+n.n+'</td><td>'+(n.type?'<span class="tag '+(isEye(n.type)?'eye':'')+'">'+n.type+'</span>':'<span class="mut">unknown</span>')+'</td></tr>').join('')+'</table>'+
+ '<div class="mut" style="font-size:12px">Only providers with at least 2 measurements are listed. Jitter = mean change between consecutive pings, 6 pings.</div></div>'+
+ '<div class="card"><h2>What if I switch? (simulated from probe data)</h2>Your provider: <select id="a"><option value="">choose…</option>'+opts+'</select> → other: <select id="b"><option value="">choose…</option>'+opts+'</select><div id="cmp" style="margin-top:8px">'+cmp+'</div></div>';
+ const sa=document.getElementById('a'),sb=document.getElementById('b');
+ if(pick!=null)sa.value=pick;if(other!=null)sb.value=other;
+ sa.onchange=()=>{pick=sa.value===''?null:+sa.value;draw()};sb.onchange=()=>{other=sb.value===''?null:+sb.value;draw()};
+}
+</script>
+</body>
+</html>
