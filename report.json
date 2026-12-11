@@ -1,0 +1,220 @@
+{
+ "date": "2026-12-11",
+ "targets": {
+  "valve-fra": {
+   "name": "Valve relay Frankfurt",
+   "ip": "155.133.226.68"
+  },
+  "valve-sto": {
+   "name": "Valve relay Stockholm",
+   "ip": "162.254.198.41"
+  }
+ },
+ "isps": [
+  {
+   "asn": 8899,
+   "name": "Deutsche Glasfaser",
+   "cc": "DE",
+   "fra": {
+    "min": 5.5,
+    "city": "Dusseldorf",
+    "n": 1
+   },
+   "sto": {
+    "min": 18.3,
+    "city": "Dusseldorf",
+    "n": 1
+   },
+   "ixes": 2,
+   "originated": 21,
+   "rpki_valid": 12,
+   "rpki_invalid": 2,
+   "peers": 185,
+   "avg_path": 3.68,
+   "valve_adjacent": false
+  },
+  {
+   "asn": 3320,
+   "name": "Deutsche Telekom",
+   "cc": "DE",
+   "fra": {
+    "min": 8.6,
+    "city": "Dusseldorf",
+    "n": 2
+   },
+   "sto": {
+    "min": 22.6,
+    "city": "Hamburg",
+    "n": 2
+   },
+   "ixes": 7,
+   "originated": 983,
+   "rpki_valid": 516,
+   "rpki_invalid": 2,
+   "peers": 732,
+   "avg_path": 4.21,
+   "valve_adjacent": true
+  },
+  {
+   "asn": 3292,
+   "name": "TDC / Nuuday",
+   "cc": "DK",
+   "fra": {
+    "min": 15.0,
+    "city": "Svendborg",
+    "n": 2
+   },
+   "sto": {
+    "min": 14.9,
+    "city": "Hornsyld",
+    "n": 2
+   },
+   "ixes": 22,
+   "originated": 182,
+   "rpki_valid": 123,
+   "rpki_invalid": 5,
+   "peers": 244,
+   "avg_path": 4.04,
+   "valve_adjacent": false
+  },
+  {
+   "asn": 6805,
+   "name": "Telefonica Germany",
+   "cc": "DE",
+   "fra": {
+    "min": 16.4,
+    "city": "Berlin",
+    "n": 2
+   },
+   "sto": {
+    "min": 33.7,
+    "city": "Hamburg",
+    "n": 2
+   },
+   "ixes": 8,
+   "originated": 37,
+   "rpki_valid": 37,
+   "rpki_invalid": 0,
+   "peers": 137,
+   "avg_path": 3.82,
+   "valve_adjacent": false
+  },
+  {
+   "asn": 8881,
+   "name": "1&1 Versatel",
+   "cc": "DE",
+   "fra": {
+    "min": 18.1,
+    "city": "Munster",
+    "n": 2
+   },
+   "sto": {
+    "min": 30.0,
+    "city": "Augustdorf",
+    "n": 2
+   },
+   "ixes": 7,
+   "originated": 691,
+   "rpki_valid": 572,
+   "rpki_invalid": 5,
+   "peers": 493,
+   "avg_path": 3.77,
+   "valve_adjacent": false
+  },
+  {
+   "asn": 3209,
+   "name": "Vodafone",
+   "cc": "DE",
+   "fra": {
+    "min": 21.0,
+    "city": "Traunreut",
+    "n": 2
+   },
+   "sto": {
+    "min": 32.8,
+    "city": "Rathenow",
+    "n": 2
+   },
+   "ixes": 5,
+   "originated": 6366,
+   "rpki_valid": 6245,
+   "rpki_invalid": 38,
+   "peers": 127,
+   "avg_path": 4.31,
+   "valve_adjacent": false
+  }
+ ],
+ "games": [
+  {
+   "asn": 32590,
+   "owner": "Valve",
+   "ixes": 87,
+   "originated": 80,
+   "rpki_valid": 80,
+   "rpki_invalid": 0,
+   "peers": 7220
+  },
+  {
+   "asn": 6507,
+   "owner": "Riot Games",
+   "ixes": 85,
+   "originated": 37,
+   "rpki_valid": 32,
+   "rpki_invalid": 0,
+   "peers": 618
+  },
+  {
+   "asn": 57976,
+   "owner": "Blizzard",
+   "ixes": 64,
+   "originated": 186,
+   "rpki_valid": 176,
+   "rpki_invalid": 0,
+   "peers": 576
+  },
+  {
+   "asn": 40551,
+   "owner": "Activision",
+   "ixes": null,
+   "originated": 12,
+   "rpki_valid": 9,
+   "rpki_invalid": 0,
+   "peers": 8
+  },
+  {
+   "asn": 60229,
+   "owner": "Demonware",
+   "ixes": null,
+   "originated": 4,
+   "rpki_valid": 4,
+   "rpki_invalid": 0,
+   "peers": 2
+  },
+  {
+   "asn": 397645,
+   "owner": "Epic Games",
+   "ixes": null,
+   "originated": 2,
+   "rpki_valid": 2,
+   "rpki_invalid": 0,
+   "peers": 1
+  }
+ ],
+ "tdc_valve_shared_ix": [
+  "DE-CIX Frankfurt",
+  "AMS-IX",
+  "LINX LON1",
+  "NL-ix",
+  "1-IX EU",
+  "Peering.cz",
+  "Netnod Stockholm BLUE",
+  "Netnod Stockholm GREEN",
+  "Equinix Ashburn"
+ ],
+ "sources": {
+  "rtt": "Globalping ICMP, 4 packets, up to 2 probes per ISP, one run, 2026-12-11",
+  "facts": "bgp.he.net AS pages, 2026-12-11",
+  "adjacency": "RIPEstat asn-neighbours for AS32590, 2026-12-11",
+  "ix": "PeeringDB netixlan (self-reported), 2026-12-11"
+ }
+}

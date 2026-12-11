@@ -1,0 +1,272 @@
+{
+ "date": "2026-12-11",
+ "source": "Globalping, ICMP ping, 4 packets",
+ "targets": {
+  "valve-fra": {
+   "name": "Valve relay Frankfurt",
+   "ip": "155.133.226.68"
+  },
+  "valve-sto": {
+   "name": "Valve relay Stockholm",
+   "ip": "162.254.198.41"
+  }
+ },
+ "isps": [
+  {
+   "asn": 3292,
+   "name": "TDC / Nuuday",
+   "cc": "DK",
+   "results": {
+    "valve-fra": {
+     "id": "2EtOVK5mKsjZ1QNGp00021fMh",
+     "probes": [
+      {
+       "city": "Svendborg",
+       "network": "TDC Holding",
+       "min": 15.026,
+       "avg": 15.175,
+       "loss": 0
+      },
+      {
+       "city": "Hornsyld",
+       "network": "TDC Holding",
+       "min": 16.029,
+       "avg": 16.541,
+       "loss": 0
+      }
+     ]
+    },
+    "valve-sto": {
+     "id": "2mpyMW4FcL2VkFYty00021fMh",
+     "probes": [
+      {
+       "city": "Skjern",
+       "network": "TDC Holding",
+       "min": 32.027,
+       "avg": 33.318,
+       "loss": 0
+      },
+      {
+       "city": "Hornsyld",
+       "network": "TDC Holding",
+       "min": 14.94,
+       "avg": 15.65,
+       "loss": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "asn": 3320,
+   "name": "Deutsche Telekom",
+   "cc": "DE",
+   "results": {
+    "valve-fra": {
+     "id": "2IfZFpiPikJs3czQU00021fMh",
+     "probes": [
+      {
+       "city": "Hamburg",
+       "network": "Deutsche Telekom",
+       "min": 15.243,
+       "avg": 15.835,
+       "loss": 0
+      },
+      {
+       "city": "Dusseldorf",
+       "network": "Deutsche Telekom",
+       "min": 8.574,
+       "avg": 8.952,
+       "loss": 0
+      }
+     ]
+    },
+    "valve-sto": {
+     "id": "2JUDiMmy8tArvxXSH00021fMh",
+     "probes": [
+      {
+       "city": "Hamburg",
+       "network": "Deutsche Telekom",
+       "min": 22.65,
+       "avg": 22.976,
+       "loss": 0
+      },
+      {
+       "city": "Essen",
+       "network": "Deutsche Telekom",
+       "min": 23.662,
+       "avg": 23.829,
+       "loss": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "asn": 3209,
+   "name": "Vodafone",
+   "cc": "DE",
+   "results": {
+    "valve-fra": {
+     "id": "2slsmNIS1sf9n6Tlr00021fMh",
+     "probes": [
+      {
+       "city": "Traunreut",
+       "network": "Vodafone",
+       "min": 20.984,
+       "avg": 26.747,
+       "loss": 0
+      },
+      {
+       "city": "Berlin",
+       "network": "Vodafone",
+       "min": 29.038,
+       "avg": 30.528,
+       "loss": 0
+      }
+     ]
+    },
+    "valve-sto": {
+     "id": "2ErGNEaQR0NUsKeSC00021fMi",
+     "probes": [
+      {
+       "city": "Essen",
+       "network": "Vodafone",
+       "min": 37.012,
+       "avg": 39.478,
+       "loss": 0
+      },
+      {
+       "city": "Rathenow",
+       "network": "Vodafone",
+       "min": 32.844,
+       "avg": 35.72,
+       "loss": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "asn": 6805,
+   "name": "Telefonica Germany",
+   "cc": "DE",
+   "results": {
+    "valve-fra": {
+     "id": "2lrubd6DdvvfLM2es00021fMi",
+     "probes": [
+      {
+       "city": "Berlin",
+       "network": "Telefonica",
+       "min": 16.432,
+       "avg": 20.054,
+       "loss": 0
+      },
+      {
+       "city": "Frankfurt",
+       "network": "Telefonica",
+       "min": 20.865,
+       "avg": 25.448,
+       "loss": 0
+      }
+     ]
+    },
+    "valve-sto": {
+     "id": "2FOH6RRnOklZANXz000021fMi",
+     "probes": [
+      {
+       "city": "Berlin",
+       "network": "Telefonica",
+       "min": 36.724,
+       "avg": 37.037,
+       "loss": 0
+      },
+      {
+       "city": "Hamburg",
+       "network": "Telefonica",
+       "min": 33.673,
+       "avg": 38.808,
+       "loss": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "asn": 8881,
+   "name": "1&1 Versatel",
+   "cc": "DE",
+   "results": {
+    "valve-fra": {
+     "id": "25szkny54Is93vZVJ00021fMi",
+     "probes": [
+      {
+       "city": "Munster",
+       "network": "1&1 Versatel",
+       "min": 18.091,
+       "avg": 18.974,
+       "loss": 0
+      },
+      {
+       "city": "Augustdorf",
+       "network": "1&1 Versatel",
+       "min": 19.981,
+       "avg": 22.129,
+       "loss": 0
+      }
+     ]
+    },
+    "valve-sto": {
+     "id": "2rD9M4IMXncq3LNt500021fMi",
+     "probes": [
+      {
+       "city": "Augustdorf",
+       "network": "1&1 Versatel",
+       "min": 29.952,
+       "avg": 32.386,
+       "loss": 0
+      },
+      {
+       "city": "Munster",
+       "network": "1&1 Versatel",
+       "min": 31.47,
+       "avg": 32.409,
+       "loss": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "asn": 8899,
+   "name": "Deutsche Glasfaser",
+   "cc": "DE",
+   "results": {
+    "valve-fra": {
+     "id": "23MC2HWuPTc4raJFo00021fMi",
+     "probes": [
+      {
+       "city": "Dusseldorf",
+       "network": "DEUTSCHE GLASFASER",
+       "min": 5.519,
+       "avg": 5.988,
+       "loss": 0
+      }
+     ]
+    },
+    "valve-sto": {
+     "id": "2NVNHjcBtAmm0zY5h00021fMi",
+     "probes": [
+      {
+       "city": "Dusseldorf",
+       "network": "DEUTSCHE GLASFASER",
+       "min": 18.314,
+       "avg": 18.442,
+       "loss": 0
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
