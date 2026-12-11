@@ -72,7 +72,7 @@ function openGame(i){
  window.scrollTo(0,0)}
 fetch('games.json').then(r=>r.json()).then(g=>{G=g;if(D)draw()});
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;
- document.getElementById('warn').innerHTML='<b>Read this first.</b> Numbers are the <b>ping RTT (minimum)</b> measured by Globalping probes to Valve relays in Amsterdam, Frankfurt, London and Stockholm, snapshot '+d.generated.slice(0,16).replace('T',' ')+' UTC, IPv4 only. <b>Many probes sit in hosting companies, not home connections</b>, so this is not a measurement of your own line. Few probes per provider (see n). Valve publishes no IPv6 relay addresses. Nothing here is a promise of in-game ping.';
+ document.getElementById('warn').innerHTML='<b>Read this first.</b> Numbers are the <b>ping RTT (minimum)</b> measured by Globalping probes to Valve relays in Amsterdam, Frankfurt, London and Stockholm, snapshot '+d.generated.slice(0,16).replace('T',' ')+' UTC, IPv4 only. Country tabs list consumer ISPs (APNIC); where an ISP shows "not measured", no probe was available there. Probe last mile is unknown, so these are ISP-to-game-server numbers, not your own line. Few probes per provider (see n). Valve publishes no IPv6 relay addresses. Nothing here is a promise of in-game ping.';
  const t=document.getElementById('tabs');
  ['EU','GAMES'].concat(Object.keys(d.countries)).forEach(c=>{const b=document.createElement('button');b.textContent=c=='EU'?'Europe':c=='GAMES'?'🎮 Games':c;b.onclick=()=>{cur=c;pick=other=null;chose=false;draw()};b.id='t'+c;t.appendChild(b)});
  if(ME&&D.countries[ME.cc]&&cur=='EU')cur=ME.cc;
@@ -102,7 +102,11 @@ function draw(){
  const a=pick!=null?nets[pick]:null,b=other!=null?nets[other]:null;
  let cmp='';
  if(a&&b){const d=(a.min-b.min).toFixed(1);cmp='<div class="big" style="color:'+(d>0?COLORS.good:COLORS.bad)+'">'+(d>0?'−'+d:'+'+Math.abs(d))+' ms</div><div>switching from <b>'+a.net+'</b> to <b>'+b.net+'</b> (ping RTT, probe data from other customers, not your line)</div>'}
- v.innerHTML='<div class="card"><h2>'+cur+': home internet providers by users</h2>'+ispTable(cur,x)+ '</div>'+
+ let gap='';
+ if(nets.length&&pick!=null){const me=nets[pick],best=nets.reduce((p,n)=>n.min<p.min?n:p,nets[0]),d=(me.min-best.min);
+  gap='<div class="card" style="border-left-color:#ff2e93"><h2>Your gap</h2>'+(d<=0.5?'<div class="big" style="color:#39ff88">0 ms</div><div><b>'+me.net+'</b> has the lowest ping RTT measured in '+cur+' ('+me.min+' ms). Nothing to gain by switching, on this data.</div>':'<div class="big" style="color:#ff3b5c">+'+d.toFixed(1)+' ms</div><div><b>'+me.net+'</b> ('+me.min+' ms) against the best measured in '+cur+': <b>'+best.net+'</b> ('+best.min+' ms). This is the network gap you could close by switching.</div>')+
+  '<div class="mut" style="font-size:12px;margin-top:8px">What this does not include: your last mile (Wi-Fi vs cable, 4G/5G), and the probes\' own last mile is unknown. Wired connection, and not running downloads while playing, are general advice, not measured here.</div></div>'}
+ v.innerHTML=gap+'<div class="card"><h2>'+cur+': home internet providers by users</h2>'+ispTable(cur,x)+ '</div>'+
   '<div class="card"><h2>What if I switch?</h2><div style="margin-bottom:8px">'+det+'</div>Your provider: <select id="a"><option value="">choose…</option>'+opts+'</select> → other: <select id="b"><option value="">choose…</option>'+opts+'</select><div id="cmp" style="margin-top:8px">'+cmp+'</div></div>';
  if(G)v.innerHTML+=gamesCard();
  const sa=document.getElementById('a'),sb=document.getElementById('b');
