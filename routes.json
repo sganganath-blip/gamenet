@@ -1,0 +1,14 @@
+{
+ "target": "Valve relay Frankfurt 155.133.226.68 (AS32590)",
+ "date": "2026-12-11",
+ "sources": "Globalping traceroute from one probe inside each ISP; RIPE RIS looking glass via RIPEstat; PeeringDB netixlan",
+ "countries": {
+  "DE": [
+   {"asn":3320,"name":"Deutsche Telekom","ris":"direct (3320>32590 in 10 collector paths)","trace":null,"rtt":null,"shared_ix":"AMS-IX, DE-CIX Frankfurt, LINX London, Equinix Ashburn and 1 more","note":"No traceroute run yet."},
+   {"asn":3209,"name":"Vodafone","ris":"not seen","trace":"AS3209 > AS32590 (no AS between)","rtt":17.6,"shared_ix":"DE-CIX Frankfurt, VIX","note":"Probe Düsseldorf, behind a home router."},
+   {"asn":6805,"name":"Telefónica Germany","ris":"not seen","trace":"AS6805 > AS32590 (no AS between)","rtt":26.0,"shared_ix":"DE-CIX Frankfurt","note":"Probe Berlin. Path passed Berlin, Frankfurt, Offenbach inside Telefónica before Valve. One run."},
+   {"asn":8881,"name":"1&1 Versatel","ris":"not seen","trace":"AS8881 > AS32590 (no AS between)","rtt":20.9,"shared_ix":"DE-CIX Frankfurt, NL-ix, Peering.cz","note":"Probe Münster. Hand-off in Frankfurt (router name fra1813aihd001)."},
+   {"asn":8899,"name":"Deutsche Glasfaser","ris":"not seen","trace":"AS8899 > AS32590 (no AS between)","rtt":5.2,"shared_ix":"DE-CIX Frankfurt","note":"Probe Düsseldorf. Hand-off city unknown (Valve hops carry no city name)."}
+  ]
+ }
+}
