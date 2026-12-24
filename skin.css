@@ -1,0 +1,23 @@
+/* MiraiTech shared look (light, one blue accent) - same as Mastfinder and Starlink */
+:root{--neon:#1c4fd7;--pink:#1c4fd7;--bg:#f4f6f9;--line:#e1e6ee;--tx:#172033;--mut:#5d697e;--accs:#e9effd}
+html,body{background:#f4f6f9!important;color:var(--tx)!important}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;-webkit-font-smoothing:antialiased}
+#allt{background:#fff!important;color:var(--tx)!important;border-bottom:1px solid var(--line);height:52px;display:flex!important;align-items:center;padding:0 14px!important;font:700 15px system-ui,-apple-system,"Segoe UI",sans-serif!important}
+#allt a{color:#1c4fd7!important}
+header{background:#fff!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;padding:18px 16px!important}
+h1{color:var(--tx)!important;text-shadow:none!important;text-transform:none!important;letter-spacing:-.02em!important;font-size:28px!important;font-weight:750}
+h2{color:var(--tx)!important;text-transform:none!important;letter-spacing:-.01em!important;font-size:17px!important}
+.sub,.mut{color:var(--mut)!important}
+.tabs button{background:#fff!important;color:var(--tx)!important;border:1px solid #c9d2e3!important;border-radius:12px!important;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;min-height:42px;padding:8px 14px!important;box-shadow:none!important}
+.tabs button.on{background:#1c4fd7!important;border-color:#1c4fd7!important;color:#fff!important}
+.card{background:#fff!important;border:1px solid var(--line)!important;border-left:1px solid var(--line)!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(23,32,51,.06),0 4px 14px rgba(23,32,51,.06)}
+.warn{background:#fff7ed!important;border:1px solid #fdba74!important;color:#9a3412!important;border-radius:12px!important}
+td,th{border-bottom-color:var(--line)!important}th{color:var(--mut)!important;text-transform:none!important;letter-spacing:0!important;font-size:12px!important}
+.bar{box-shadow:none!important}
+.big{text-shadow:none!important}
+select{background:#fff!important;color:var(--tx)!important;border:1px solid #c9d2e3!important;border-radius:12px!important;min-height:42px;padding:8px 12px!important}
+.tag{background:var(--accs)!important;color:#0f3aa8!important}
+.eye{background:#dcfce7!important}
+a{color:#1c4fd7}
+[style*="#0e0e22"],[style*="#12122a"],[style*="#0b0b1a"]{background:#fff!important;color:var(--tx)!important}
+[style*="color:#fff"],[style*="color:#e8ecff"],[style*="color:#cfd6ff"]{color:var(--tx)!important}
